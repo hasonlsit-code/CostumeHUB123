@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEye, faEyeSlash, faArrowRight, faCheck, faEnvelope, faLock } from "@fortawesome/free-solid-svg-icons";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import ErrorMessage from "../components/ui/ErrorMessage";
@@ -152,12 +152,12 @@ export default function LoginPage() {
               </span>
             </div>
 
-            <a
-              href="/forgot-password"
+            <Link
+              to="/forgot-password"
               className="text-[#a8834f] text-sm font-medium hover:text-[#8a6a3c] transition-colors"
             >
               Quên mật khẩu?
-            </a>
+            </Link>
           </div>
 
           {error && <ErrorMessage message={error} />}

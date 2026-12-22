@@ -1,3 +1,4 @@
+import { previewOnly } from "../../api/config";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -6,10 +7,10 @@ import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import categoryService from "../../services/category.service";
 
 const FALLBACK_IMAGES = [
-  "/images/homepage/cat_evening.png",
-  "/images/homepage/cat_aodai.png",
-  "/images/homepage/cat_cocktail.png",
-  "/images/homepage/cat_wedding.png",
+  `${process.env.PUBLIC_URL}/images/homepage/cat_evening.png`,
+  `${process.env.PUBLIC_URL}/images/homepage/cat_aodai.png`,
+  `${process.env.PUBLIC_URL}/images/homepage/cat_cocktail.png`,
+  `${process.env.PUBLIC_URL}/images/homepage/cat_wedding.png`,
 ];
 
 const DEFAULT_DESCS = [
@@ -24,6 +25,7 @@ export default function CategoryShowcase() {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
+    if (previewOnly) return;
     const fetchRealCategories = async () => {
       try {
         const data = await categoryService.getAll();

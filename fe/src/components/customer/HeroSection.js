@@ -1,3 +1,4 @@
+import { previewOnly } from "../../api/config";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -15,6 +16,7 @@ export default function HeroSection() {
   const [quickCategories, setQuickCategories] = useState([]);
 
   useEffect(() => {
+    if (previewOnly) return;
     const fetchQuickCats = async () => {
       try {
         const data = await categoryService.getAll();

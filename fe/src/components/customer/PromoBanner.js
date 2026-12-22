@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faGem } from "@fortawesome/free-solid-svg-icons";
 
-const EVENING_IMG = "/images/homepage/promo_evening.png";
-const PURE_WHITE_IMG = "/images/homepage/promo_white.png";
-const MODERN_CHIC_IMG = "/images/homepage/promo_modern.png";
+const EVENING_IMG = `${process.env.PUBLIC_URL}/images/homepage/promo_evening.png`;
+const PURE_WHITE_IMG = `${process.env.PUBLIC_URL}/images/homepage/promo_white.png`;
+const MODERN_CHIC_IMG = `${process.env.PUBLIC_URL}/images/homepage/promo_modern.png`;
 
 const TILES = [
   {

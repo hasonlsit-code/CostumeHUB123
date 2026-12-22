@@ -1,3 +1,4 @@
+import { API_URL as API } from '../../api/config';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEllipsisV, faDownload, faCalendarAlt, faChartBar, faTable,
@@ -21,7 +22,6 @@ ChartJS.register(
 );
 
 const CATEGORY_COLORS = ['#3b82f6','#f59e0b','#10b981','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316'];
-const API = "http://localhost:9999";
 
 const fmtVND = (n) => new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" }).format(n || 0);
 const fmtNum = (n) => new Intl.NumberFormat("vi-VN").format(n || 0);

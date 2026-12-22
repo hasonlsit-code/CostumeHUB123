@@ -1,12 +1,16 @@
+import { API_URL, previewOnly } from './config';
 import axios from 'axios';
 
 const axiosClient = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:9999',
+  baseURL: API_URL,
   headers: { 'Content-Type': 'application/json' },
 });
 
 // Tự động gắn token vào mọi request
 axiosClient.interceptors.request.use((config) => {
+  if (previewOnly) {
+    return Promise.reject(new Error('Bản xem trước chưa kết nối máy chủ.'));
+  }
   const token = sessionStorage.getItem('token') || localStorage.getItem('token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

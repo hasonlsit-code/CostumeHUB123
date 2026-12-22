@@ -1,3 +1,4 @@
+import { previewOnly } from "../api/config";
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import HeroSection from "../components/customer/HeroSection";
@@ -27,20 +28,18 @@ const item = {
 
 export default function HomePage() {
   const [recentProducts, setRecentProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [showPolicies, setShowPolicies] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (previewOnly) return;
     (async () => {
       try {
         const recentRes = await costumeService.getAll({ sort: 'newest', limit: 15 });
         setRecentProducts(recentRes.costumes || []);
       } catch (err) {
         console.error("Lỗi khi tải sản phẩm:", err.message);
-      } finally {
-        setLoading(false);
       }
     })();
   }, []);
@@ -90,22 +89,28 @@ export default function HomePage() {
         </motion.div>
 
         <motion.div variants={container} className="px-6 pb-10 max-w-[1400px] mx-auto">
-          <Swiper
-            modules={[Autoplay]}
-            spaceBetween={32}
-            slidesPerView="auto"
-            speed={1000}
-            autoplay={{ delay: 3500, disableOnInteraction: false }}
-            className="w-full px-4 py-4"
-          >
-            {recentProducts.map((p) => (
-              <SwiperSlide key={p._id} style={{ width: "290px" }} className="!h-auto pb-10 pt-4 flex">
-                <motion.div variants={item} className="w-full h-full">
-                  <ProductCard costume={p} isBestSeller={true} />
-                </motion.div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          {previewOnly ? (
+            <p className="text-center text-stone-600" role="status">
+              Bản xem trước chưa kết nối máy chủ. Danh sách sản phẩm và chức năng đặt thuê hiện chưa khả dụng.
+            </p>
+          ) : (
+            <Swiper
+              modules={[Autoplay]}
+              spaceBetween={32}
+              slidesPerView="auto"
+              speed={1000}
+              autoplay={{ delay: 3500, disableOnInteraction: false }}
+              className="w-full px-4 py-4"
+            >
+              {recentProducts.map((p) => (
+                <SwiperSlide key={p._id} style={{ width: "290px" }} className="!h-auto pb-10 pt-4 flex">
+                  <motion.div variants={item} className="w-full h-full">
+                    <ProductCard costume={p} isBestSeller={true} />
+                  </motion.div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          )}
         </motion.div>
       </section>
 
@@ -113,7 +118,7 @@ export default function HomePage() {
 
       <FeatureBar />
 
-      <TopRentedProducts />
+      {!previewOnly && <TopRentedProducts />}
 
       <PoliciesModal isOpen={showPolicies} onClose={() => setShowPolicies(false)} />
     </motion.div>

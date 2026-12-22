@@ -1,3 +1,4 @@
+import { API_URL } from '../api/config';
 import React, { useState, useRef, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTimes, faPaperPlane, faUserTie, faCheckCircle, faEdit } from '@fortawesome/free-solid-svg-icons';
@@ -164,7 +165,7 @@ const ChatWidget = () => {
 
     try {
       const historyForAPI = messages.map(msg => ({ role: msg.role, text: msg.text }));
-      const response = await axios.post('http://localhost:9999/api/chat', {
+      const response = await axios.post(`${API_URL}/api/chat`, {
         message: userMessage,
         history: historyForAPI
       });

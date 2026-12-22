@@ -1,3 +1,4 @@
+import { API_URL } from '../../api/config';
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -52,7 +53,7 @@ export default function Header() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const API_URL = process.env.REACT_APP_API_URL || "http://localhost:9999";
+        if (!API_URL) return;
         const res = await fetch(`${API_URL}/api/categories`);
         if (res.ok) {
           const data = await res.json();

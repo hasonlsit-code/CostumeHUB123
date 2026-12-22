@@ -1,3 +1,4 @@
+import { API_URL } from '../api/config';
 import React, { useState, useEffect } from 'react';
 import Input from './ui/Input';
 
@@ -17,7 +18,7 @@ export default function GHNAddressSelect({
     useEffect(() => {
         const fetchProvinces = async () => {
             try {
-                const res = await fetch('http://localhost:9999/api/ghn/provinces');
+                const res = await fetch(`${API_URL}/api/ghn/provinces`);
                 const data = await res.json();
                 if (res.ok && Array.isArray(data)) {
                     setProvinces(data);
@@ -43,7 +44,7 @@ export default function GHNAddressSelect({
         const fetchDistricts = async () => {
             setLoadingD(true);
             try {
-                const res = await fetch(`http://localhost:9999/api/ghn/districts?provinceId=${provinceId}`);
+                const res = await fetch(`${API_URL}/api/ghn/districts?provinceId=${provinceId}`);
                 const data = await res.json();
                 if (res.ok && Array.isArray(data)) {
                     setDistricts(data);
@@ -69,7 +70,7 @@ export default function GHNAddressSelect({
         const fetchWards = async () => {
             setLoadingW(true);
             try {
-                const res = await fetch(`http://localhost:9999/api/ghn/wards?districtId=${districtId}`);
+                const res = await fetch(`${API_URL}/api/ghn/wards?districtId=${districtId}`);
                 const data = await res.json();
                 if (res.ok && Array.isArray(data)) {
                     setWards(data);

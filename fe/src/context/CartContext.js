@@ -1,8 +1,8 @@
+import { API_URL } from '../api/config';
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useAuth } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
 
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:9999";
 
 const CartContext = createContext();
 
@@ -96,7 +96,6 @@ export function CartProvider({ children }) {
     // 2. Gọi API xóa khỏi Database nếu đã đăng nhập
     if (token) {
       try {
-        const API_URL = process.env.REACT_APP_API_URL || "http://localhost:9999";
         await fetch(`${API_URL}/api/carts/remove`, {
           method: "DELETE",
           headers: {

@@ -1,3 +1,4 @@
+import { previewOnly } from '../api/config';
 import { createContext, useContext, useEffect, useState } from "react";
 import userService from "../services/user.service";
 
@@ -26,6 +27,10 @@ export function AuthProvider({ children }) {
   };
 
   useEffect(() => {
+    if (previewOnly) {
+      setLoading(false);
+      return;
+    }
     const savedToken =
       sessionStorage.getItem("token") || localStorage.getItem("token");
     if (savedToken) {

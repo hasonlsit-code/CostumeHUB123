@@ -1,3 +1,4 @@
+import { previewOnly } from './api/config';
 import './App.css';
 import AppRoutes from './routes/AppRoutes';
 import ScrollToTop from './components/ScrollToTop';
@@ -8,7 +9,7 @@ function App() {
     <>
       <ScrollToTop />
       <AppRoutes />
-      <ChatWidget />
+      {!previewOnly && <ChatWidget />}
     </>
   );
 }

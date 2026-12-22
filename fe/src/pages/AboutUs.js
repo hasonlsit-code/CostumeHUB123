@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React from "react";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -208,14 +209,14 @@ export default function AboutUs() {
           <div className="relative">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-2 border-[#c9a869]/30 aspect-[4/3] relative z-10 luxury-card-border">
               <img
-                src="/images/homepage/promo_evening.png"
+                src={`${process.env.PUBLIC_URL}/images/homepage/promo_evening.png`}
                 alt="Trang phục kiêu sa CostumeHUB"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
             <div className="hidden sm:block absolute -bottom-8 -right-8 w-2/3 aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border-4 border-white z-20">
               <img
-                src="/images/homepage/cat_evening.png"
+                src={`${process.env.PUBLIC_URL}/images/homepage/cat_evening.png`}
                 alt="Bộ sưu tập dạ hội"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
@@ -483,12 +484,12 @@ export default function AboutUs() {
                 </p>
               </div>
             </div>
-            <a
-              href="/collections"
+            <Link
+              to="/collections"
               className="shrink-0 bg-gradient-to-r from-[#d4af37] to-[#8a6a2f] text-white px-7 py-3 rounded-full font-bold text-[11px] uppercase tracking-widest luxury-btn-gold-shine shadow-md hover:brightness-110 transition-all"
             >
               Khám phá bộ sưu tập ngay
-            </a>
+            </Link>
           </div>
 
         </div>

@@ -682,11 +682,17 @@ const cancelOrder = async (orderId, customerId, cancelReason, refundData) => {
       throw new HttpError("Vui lòng cung cấp đầy đủ thông tin ngân hàng để hoàn tiền", 400);
     }
 
+    // Khách tự nhập STK ngay lúc hủy đơn (đã xác thực qua OTP gửi về) — coi như khách đã tự xác
+    // nhận thông tin nhận tiền luôn, không cần qua bước "Chấp nhận" ở RefundRequestPage nữa. Thiếu
+    // dòng confirmedByCustomer này thì nút "Xác nhận đã chuyển khoản hoàn tiền" bên chủ shop sẽ luôn
+    // bị khoá (ConfirmRefund yêu cầu confirmedByCustomer === true) dù khách đã cung cấp đủ thông tin.
     order.refundDetails = {
       bankName: refundData.bankName,
       accountNumber: refundData.accountNumber,
       accountName: refundData.accountName,
-      status: 'pending'
+      status: 'pending',
+      confirmedByCustomer: true,
+      confirmedAt: new Date(),
     };
 
     // Clear OTP

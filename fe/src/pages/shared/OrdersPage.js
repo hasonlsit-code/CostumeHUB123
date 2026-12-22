@@ -384,7 +384,10 @@ export default function OrdersPage() {
       fetchOrders();
       setSelectedOrder(prev => prev ? { ...prev, status: newStatus } : null);
     } catch (error) {
-      setToast({ show: true, message: error.response?.data?.message || "Cập nhật thất bại", type: "error" });
+      // axiosClient đã chuẩn hoá lỗi thành Error thường ở interceptor (error.message), không còn
+      // error.response — đọc error.response?.data?.message ở đây luôn ra undefined, khiến staff
+      // không bao giờ thấy lý do thật (VD lỗi GHN "phường/xã không tồn tại") mà chỉ thấy fallback chung chung.
+      setToast({ show: true, message: error.message || "Cập nhật thất bại", type: "error" });
     }
   };
   const handleUpdateRentalDates = async (orderId, newStartDate, newEndDate) => {
@@ -523,7 +526,9 @@ export default function OrdersPage() {
                           setToast({ show: true, message: "Xác nhận thành công!", type: "success" });
                           fetchOrders();
                         } catch (error) {
-                          setToast({ show: true, message: error.response?.data?.message || "Lỗi xác nhận", type: "error" });
+                          // Xem giải thích ở handleUpdateStatus — axiosClient đã unwrap lỗi thành
+                          // error.message, error.response luôn undefined ở đây.
+                          setToast({ show: true, message: error.message || "Lỗi xác nhận", type: "error" });
                         }
                       }}
                     >

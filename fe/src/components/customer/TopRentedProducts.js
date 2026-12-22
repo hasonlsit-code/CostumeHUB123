@@ -60,6 +60,7 @@ function RankCard({ item, rank, navigate }) {
         >
           <img
             src={imgSrc}
+            style={{ objectPosition: costume.imagePosition }}
             alt={costume.name}
             className="w-full h-full object-cover hover:scale-110 transition-transform duration-700 ease-out"
             onError={() => setImgError(true)}

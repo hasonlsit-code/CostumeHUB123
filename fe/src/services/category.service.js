@@ -1,7 +1,10 @@
+import { previewOnly } from '../api/config';
+import { categories } from '../demo/catalog';
 import axiosClient from '../api/axiosClient';
 
 const categoryService = {
   getAll: (params = {}) => {
+    if (previewOnly) return Promise.resolve({ categories });
     const query = new URLSearchParams(params).toString();
     
     // Lấy token từ localStorage 

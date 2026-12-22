@@ -1,12 +1,17 @@
+import { previewOnly } from '../api/config';
+import { products, listProducts } from '../demo/catalog';
 import axiosClient from '../api/axiosClient';
 
 const costumeService = {
   getAll: (params = {}) => {
+    if (previewOnly) return Promise.resolve(listProducts(params));
     const query = new URLSearchParams(params).toString();
     return axiosClient.get(`/api/costumes${query ? `?${query}` : ''}`);
   },
 
-  getById: (id) => axiosClient.get(`/api/costumes/${id}`),
+  getById: (id) => previewOnly
+    ? Promise.resolve({ costume: products.find(p => p._id === id) })
+    : axiosClient.get(`/api/costumes/${id}`),
 
   create: (data) => axiosClient.post('/api/costumes', data),
 

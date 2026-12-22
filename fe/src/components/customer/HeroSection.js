@@ -1,4 +1,3 @@
-import { previewOnly } from "../../api/config";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -10,13 +9,19 @@ import categoryService from "../../services/category.service";
 const HERO_IMAGE =
   "https://res.cloudinary.com/du0xdjnrx/image/upload/q_auto,f_auto/v1783964454/homepage/hero-model.png";
 
+function showLocalImage(event) {
+  const img = event.currentTarget;
+  if (img.dataset.fallback) return;
+  img.dataset.fallback = "true";
+  img.src = process.env.PUBLIC_URL + "/images/homepage/promo_modern.png";
+}
+
 export default function HeroSection() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const [quickCategories, setQuickCategories] = useState([]);
 
   useEffect(() => {
-    if (previewOnly) return;
     const fetchQuickCats = async () => {
       try {
         const data = await categoryService.getAll();
@@ -44,7 +49,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative bg-[#faf6f0] overflow-hidden lg:min-h-[640px] flex items-center">
+    <section className="relative bg-[#faf6f0] overflow-hidden lg:min-h-[640px] flex flex-col lg:flex-row items-center">
       {/* Dynamic ambient gold background aura */}
       <div className="absolute -top-32 -left-32 w-96 h-96 bg-amber-200/20 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-[#c9a869]/15 rounded-full blur-[110px] pointer-events-none" />
@@ -56,6 +61,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           src={HERO_IMAGE}
+          onError={showLocalImage}
           alt="CostumeHUB — Trang phục cao cấp"
           className="w-full h-full object-cover select-none pointer-events-none"
           style={{
@@ -70,6 +76,7 @@ export default function HeroSection() {
         <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-[#c9a869]/30 relative">
           <img
             src={HERO_IMAGE}
+            onError={showLocalImage}
             alt="CostumeHUB — Trang phục cao cấp"
             className="w-full h-full object-cover select-none pointer-events-none"
           />

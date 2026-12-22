@@ -12,8 +12,8 @@ function PublicRoutes() {
       <main className="min-h-screen grid place-items-center bg-[#f9f5ed] px-6 text-center">
         <section>
           <h1 className="text-3xl font-semibold">CostumeHUB</h1>
-          <p className="my-5">Bản xem trước chưa kết nối máy chủ nên chưa thể đăng nhập hoặc đăng ký.</p>
-          <Link className="underline" to={ROUTES.HOME}>Về trang chủ</Link>
+          <p className="my-5">Bạn có thể thuê thử ngay trong bản demo mà không cần đăng nhập.</p>
+          <Link className="underline" to={ROUTES.COLLECTIONS}>Khám phá bộ sưu tập</Link>
         </section>
       </main>
     );

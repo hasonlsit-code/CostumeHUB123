@@ -1,3 +1,5 @@
+import { previewOnly } from "../api/config";
+import DemoCart from "../demo/DemoCart";
 import { Routes, Route, Navigate } from "react-router-dom";
 import PublicRoutes from "./PublicRoutes";
 import ProtectedRoutes from "./ProtectedRoutes";
@@ -66,8 +68,9 @@ function AppRoutes() {
         <Route path="/category" element={<CategoryPage />} />
         <Route path={ROUTES.PRODUCT_DETAIL} element={<ProductDetailPage />} />
 
+        {previewOnly && <Route path="/cart" element={<DemoCart />} />}
         <Route element={<ProtectedRoutes />}>
-          <Route path="/cart" element={<CartPage />} />
+          {!previewOnly && <Route path="/cart" element={<CartPage />} />}
           <Route path={ROUTES.RENT_COSTUME} element={<RentCostumePage />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/rental-history" element={<RentalHistoryPage />} />

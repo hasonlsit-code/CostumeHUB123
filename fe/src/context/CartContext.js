@@ -1,4 +1,5 @@
-import { API_URL } from '../api/config';
+import useDemoCart from '../demo/useDemoCart';
+import { API_URL, previewOnly } from '../api/config';
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useAuth } from "./AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -6,7 +7,17 @@ import { useNavigate } from "react-router-dom";
 
 const CartContext = createContext();
 
+function DemoCartProvider({ children }) {
+  const cart = useDemoCart();
+  return <CartContext.Provider value={cart}>{children}</CartContext.Provider>;
+}
+
 export function CartProvider({ children }) {
+  const Provider = previewOnly ? DemoCartProvider : ServerCartProvider;
+  return <Provider>{children}</Provider>;
+}
+
+function ServerCartProvider({ children }) {
   const { token } = useAuth();
   const navigate = useNavigate();
   const [cartItems, setCartItems] = useState([])

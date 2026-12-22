@@ -38,6 +38,31 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('main img')].some(img =>
     img.src.includes('/images/homepage/') && img.naturalWidth > 0
   ));
+  if (await page.$('[data-demo="catalog"]')) {
+    await page.goto(base.href + '#/', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('main .swiper img[alt="Áo dài Bạch Liên"]');
+    await page.type('main input[placeholder]', 'ao dai');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => location.hash.includes('/collections?q=') &&
+      document.querySelectorAll('main img[alt="Áo dài Bạch Liên"]').length === 1);
+    assert.equal(await page.$('main img[alt="Váy dạ hội Ánh Kim"]'), null);
+    await page.click('main img[alt="Áo dài Bạch Liên"]');
+    await page.waitForSelector('[data-demo="rent"]');
+    await page.evaluate(() => Array.from(document.querySelectorAll('button[aria-pressed]'))
+      .find(button => button.innerText.trim() === 'M').click());
+    await page.click('[data-demo="rent"]');
+    await page.waitForSelector('[data-demo="cart"] article');
+    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-demo="confirm"]');
+    assert.match(await page.$eval('article', el => el.textContent), /Cỡ M/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+    await page.click('[data-demo="confirm"]');
+    await page.waitForFunction(() => document.querySelector('main h1')?.textContent.includes('Đã hoàn tất'));
+    await page.goto(base.href + '#/collections', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelectorAll('main img[src*="/images/homepage/"]').length >= 7);
+    console.log('Demo catalog, search, size selection, cart reload and mobile confirmation passed');
+  }
   assert.deepEqual(failures, []);
   console.log('Home, navigation, refresh and images passed at ' + base.pathname);
 } finally {

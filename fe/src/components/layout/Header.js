@@ -1,4 +1,4 @@
-import { API_URL } from '../../api/config';
+import categoryService from '../../services/category.service';
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -53,20 +53,11 @@ export default function Header() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        if (!API_URL) return;
-        const res = await fetch(`${API_URL}/api/categories`);
-        if (res.ok) {
-          const data = await res.json();
-          const cats = data.categories || [];
-
-          // Build tree
-          const parents = cats.filter(c => !c.parentId);
-          const tree = parents.map(p => ({
-            ...p,
-            children: cats.filter(c => c.parentId === p._id || c.parentId?.$oid === p._id)
-          }));
-          setCategories(tree);
-        }
+        const { categories: cats = [] } = await categoryService.getAll();
+        setCategories(cats.filter(c => !c.parentId).map(parent => ({
+          ...parent,
+          children: cats.filter(c => c.parentId === parent._id || c.parentId?.$oid === parent._id)
+        })));
       } catch (err) {
         console.error("Failed to fetch categories:", err);
       }
@@ -107,7 +98,7 @@ export default function Header() {
         <div className="flex-1 flex items-center justify-end gap-6 lg:gap-8 relative z-[60]">
           <NotificationBell />
 
-          <Link to="/cart" className="relative text-gray-700 hover:text-black transition-colors p-1 flex items-center justify-center">
+          <Link aria-label="Giỏ hàng" to="/cart" className="relative text-gray-700 hover:text-black transition-colors p-1 flex items-center justify-center">
             <FontAwesomeIcon icon={faShoppingBag} className="text-[20px] lg:text-[22px]" />
             {cartCount > 0 && (
               <span className="absolute -top-1 -right-1.5 bg-black text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-md border-2 border-white">

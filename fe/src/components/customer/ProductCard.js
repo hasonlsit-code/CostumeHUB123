@@ -45,6 +45,7 @@ export default function ProductCard({ costume, showToast, hideRentButton = false
         >
           <img
             src={imgSrc}
+            style={{ objectPosition: costume.imagePosition }}
             alt={costume.name}
             className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-700 ease-in-out"
             onError={() => setImgError(true)}

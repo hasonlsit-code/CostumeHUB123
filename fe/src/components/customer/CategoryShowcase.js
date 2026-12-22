@@ -1,4 +1,3 @@
-import { previewOnly } from "../../api/config";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -25,7 +24,6 @@ export default function CategoryShowcase() {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    if (previewOnly) return;
     const fetchRealCategories = async () => {
       try {
         const data = await categoryService.getAll();

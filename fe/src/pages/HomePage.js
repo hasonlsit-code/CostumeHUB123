@@ -1,4 +1,3 @@
-import { previewOnly } from "../api/config";
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import HeroSection from "../components/customer/HeroSection";
@@ -33,7 +32,6 @@ export default function HomePage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (previewOnly) return;
     (async () => {
       try {
         const recentRes = await costumeService.getAll({ sort: 'newest', limit: 15 });
@@ -89,11 +87,6 @@ export default function HomePage() {
         </motion.div>
 
         <motion.div variants={container} className="px-6 pb-10 max-w-[1400px] mx-auto">
-          {previewOnly ? (
-            <p className="text-center text-stone-600" role="status">
-              Bản xem trước chưa kết nối máy chủ. Danh sách sản phẩm và chức năng đặt thuê hiện chưa khả dụng.
-            </p>
-          ) : (
             <Swiper
               modules={[Autoplay]}
               spaceBetween={32}
@@ -105,12 +98,11 @@ export default function HomePage() {
               {recentProducts.map((p) => (
                 <SwiperSlide key={p._id} style={{ width: "290px" }} className="!h-auto pb-10 pt-4 flex">
                   <motion.div variants={item} className="w-full h-full">
-                    <ProductCard costume={p} isBestSeller={true} />
+                    <ProductCard costume={p} isBestSeller={p.rentalCount > 10} />
                   </motion.div>
                 </SwiperSlide>
               ))}
             </Swiper>
-          )}
         </motion.div>
       </section>
 
@@ -118,7 +110,7 @@ export default function HomePage() {
 
       <FeatureBar />
 
-      {!previewOnly && <TopRentedProducts />}
+      <TopRentedProducts />
 
       <PoliciesModal isOpen={showPolicies} onClose={() => setShowPolicies(false)} />
     </motion.div>

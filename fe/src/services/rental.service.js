@@ -1,3 +1,5 @@
+import { previewOnly } from '../api/config';
+import { topRentals } from '../demo/catalog';
 import axiosClient from '../api/axiosClient';
 
 const rentalService = {
@@ -23,7 +25,9 @@ const rentalService = {
 
   checkAvailability: (data) => axiosClient.post('/api/rentals/check', data),
 
-  getTopRented: (limit = 3) => axiosClient.get(`/api/rentals/top-rented?limit=${limit}`),
+  getTopRented: (limit = 3) => previewOnly
+    ? Promise.resolve(topRentals(limit))
+    : axiosClient.get(`/api/rentals/top-rented?limit=${limit}`),
 
   estimateDelivery: (districtId, wardCode) =>
     axiosClient.post('/api/rentals/estimate-delivery', { districtId, wardCode }),

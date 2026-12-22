@@ -1,3 +1,4 @@
+import { previewOnly } from "../api/config";
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -93,6 +94,7 @@ export default function ProductDetailPage() {
 
   // Kiểm tra tồn kho theo ngày
   const verifyAvailability = async () => {
+    if (previewOnly) return true; // The demo cart checks stock locally.
     try {
       const data = await rentalService.checkAvailability({
         costumeId: costume._id,
@@ -214,6 +216,7 @@ export default function ProductDetailPage() {
             <div className="relative aspect-[3/4] bg-white rounded-3xl border border-[#e6dcab]/80 overflow-hidden shadow-xl group">
               <img
                 src={images[activeImage]}
+                    style={{ objectPosition: costume.imagePosition }}
                 alt={costume.name}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -310,6 +313,7 @@ export default function ProductDetailPage() {
                           const isSelected = selectedVariant && selectedVariant._id === v._id;
                           return (
                             <button
+                              aria-pressed={isSelected}
                               key={v._id || v.size}
                               disabled={isOutOfStock}
                               onClick={() => setSelectedVariant(v)}
@@ -455,6 +459,7 @@ export default function ProductDetailPage() {
                         showToast(res.message || "Có lỗi xảy ra", "error");
                         return;
                       }
+                      if (previewOnly) return navigate("/cart");
                       navigate("/checkout", {
                         state: {
                           buyNow: {
@@ -471,9 +476,10 @@ export default function ProductDetailPage() {
                     ? "bg-gradient-to-r from-[#1a1a1a] via-[#2d2d2d] to-[#121212] text-[#f5e6ca] hover:brightness-125 luxury-btn-gold-shine border border-[#c9a869]/40"
                     : "bg-gray-200 text-gray-400 cursor-not-allowed"
                     }`}
+                  data-demo={previewOnly ? "rent" : undefined}
                   disabled={costume.status !== "available" || !selectedVariant || isBuying}
                 >
-                  {isBuying ? "Đang xử lý..." : "Thuê Ngay Trực Tiếp"}
+                  {isBuying ? "Đang xử lý..." : previewOnly ? "Thuê thử" : "Thuê Ngay Trực Tiếp"}
                 </button>
 
                 <button
